@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Python MCQ Exam</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        overscroll-behavior-y: none;
+      }
+      body {
+        font-family: system-ui, sans-serif;
+        background: #04150f;
+        background-image:
+          radial-gradient(circle at 10% 10%, #0f6b4a, transparent 45%),
+          radial-gradient(circle at 90% 90%, #5b3a7a, transparent 45%);
+        min-height: 100vh;
+        color: #ecfff5;
+        padding: 14px 14px 150px;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      main {
+        max-width: 760px;
+        margin: auto;
+        background: #0c261d;
+        border: 1px solid #2e7d5b;
+        border-radius: 22px;
+        padding: clamp(16px, 4vw, 36px);
+        text-align: center;
+      }
+      .in {
+        animation: in 0.45s ease;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(25px) scale(0.97);
+        }
+      }
+      h1,
+      h2 {
+        color: #b9ff66;
+        margin: 8px 0;
+      }
+      p {
+        margin: 10px 0;
+        line-height: 1.5;
+      }
+      svg {
+        width: min(100%, 360px);
+        height: auto;
+      }
+      .float {
+        animation: bob 3s ease-in-out infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+      input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 2px solid #34d399;
+        font-size: 1.05rem;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      button {
+        font:
+          600 1rem system-ui,
+          sans-serif;
+        padding: 13px 16px;
+        border-radius: 12px;
+        border: 2px solid #2e7d5b;
+        background: #12382a;
+        color: #ecfff5;
+        cursor: pointer;
+        transition: transform 0.15s;
+      }
+      button:hover:not(:disabled) {
+        transform: translateY(-2px);
+      }
+      button:disabled {
+        cursor: default;
+      }
+      .main {
+        background: #b9ff66;
+        border-color: #b9ff66;
+        color: #052016;
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-top: 10px;
+      }
+      .sel,
+      .opt.sel {
+        background: #147a52;
+        border-color: #b9ff66;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .clock {
+        font:
+          800 1.2rem Orbitron,
+          monospace;
+        color: #7fffd4;
+      }
+      .low {
+        color: #ff6b6b;
+        animation: pulse 1s infinite;
+      }
+      @keyframes pulse {
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .bar {
+        height: 9px;
+        background: #1d4a38;
+        border-radius: 9px;
+        overflow: hidden;
+        margin: 12px 0;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #34d399, #b9ff66);
+        transition: width 0.4s;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+        gap: 6px;
+        margin-top: 18px;
+      }
+      #grid button {
+        padding: 8px 0;
+        font-size: 0.85rem;
+      }
+      #grid .cur {
+        border-color: #b9ff66;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #000b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        z-index: 9;
+      }
+      .modal div {
+        background: #fff;
+        color: #052016;
+        border-radius: 18px;
+        padding: 24px;
+        max-width: 360px;
+        text-align: center;
+        animation: in 0.35s;
+      }
+      .modal button {
+        margin: 6px;
+      }
+      .score {
+        font:
+          800 3.4rem Orbitron,
+          monospace;
+        color: #7fffd4;
+      }
+      details {
+        text-align: left;
+        margin-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      li {
+        margin: 10px 0 0 4px;
+      }
+      footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: #147a52;
+        color: #fff;
+        text-align: center;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        font:
+          600 0.95rem system-ui,
+          sans-serif;
+        line-height: 1.6;
+        z-index: 5;
+      }
+      body.hide main {
+        filter: blur(16px);
+      }
+      #snake {
+        position: fixed;
+        left: 0;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        width: 100%;
+        height: 66px;
+        pointer-events: none;
+        z-index: 4;
+      }
+      @media print {
+        body {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <canvas id="snake" aria-hidden="true"></canvas>
+    <footer>Developed by Mr Apurba Goswami<br />Python MCQ Exam Test</footer>
+    <script>
+      const EMAIL = "professorapuctc@gmail.com";
+      const Q = [
+        "Who created Python?|Guido van Rossum|James Gosling|Dennis Ritchie|Bjarne Stroustrup",
+        "Extension of a Python file?|.py|.python|.pt|.pyt",
+        "Which function prints output?|print()|echo()|show()|write()",
+        "Which function reads user input?|input()|scan()|read()|get()",
+        "Which symbol starts a comment?|#|//|--|%",
+        "Which is a valid variable name?|my_var|2var|my-var|class",
+        "Type of 10?|int|float|str|bool",
+        "Type of 3.5?|float|int|complex|str",
+        "Type of 'Hello'?|str|char|list|int",
+        "Result of 7 // 2?|3|3.5|4|1",
+        "Result of 7 % 2?|1|3|0|3.5",
+        "Result of 2 ** 3?|8|6|9|5",
+        "Result of 10 / 2?|5.0|5|2|0",
+        "Which keyword defines a function?|def|func|function|define",
+        "Which is a Boolean value?|True|true|yes|TRUE",
+        "Which function gives the length of a list?|len()|size()|count()|length()",
+        "What defines a code block in Python?|Indentation|Curly braces|Semicolons|Parentheses",
+        "Result of 'Hi' * 3?|HiHiHi|Hi3|Hi Hi Hi|Error",
+        "Index of the first element in a list?|0|1|-1|2",
+        "Which converts '5' to an integer?|int('5')|str('5')|num('5')|integer('5')",
+        "Which operator checks equality?|==|=|!=|:=",
+        "Which loop repeats while a condition is true?|while|repeat|do|until",
+        "Which keyword exits a loop?|break|continue|pass|stop",
+        "Which data type is immutable?|tuple|list|dict|set",
+        "Which creates an empty dictionary?|{}|[]|()|set()",
+        "Which method adds one item to the end of a list?|append()|add()|push()|insert_end()",
+        "Output of list(range(3))?|[0, 1, 2]|[1, 2, 3]|[0, 1, 2, 3]|[1, 2]",
+        "Value of 'Python'[-1]?|n|P|o|Error",
+        "Value of 'Python'[0:3]?|Pyt|Pyth|yth|hon",
+        "Which collection stores only unique items?|set|list|tuple|str",
+        "What does continue do?|Skips to the next iteration|Ends the loop|Ends the program|Does nothing",
+        "What does pass do?|Does nothing|Exits a loop|Returns a value|Skips a file",
+        "Which keyword creates an anonymous function?|lambda|anon|def|func",
+        "Which method removes and returns the last list item?|pop()|remove()|delete()|discard()",
+        "Value of bool('')?|False|True|None|Error",
+        "What does a function without return give back?|None|0|False|Empty string",
+        "Which keyword handles exceptions?|except|catch|handle|error",
+        "Which block always runs?|finally|else|except|try",
+        "Which mode appends to a file?|a|r|w|x",
+        "Which keyword imports a module?|import|include|using|require",
+        "Result of len({1, 1, 2})?|2|3|1|Error",
+        "Which gets dictionary keys?|keys()|key()|index()|names()",
+        "What does ' a '.strip() return?|a|' a'|'a '|Error",
+        "What does 'a,b'.split(',') return?|['a', 'b']|('a', 'b')|'ab'|['a,b']",
+        "Output of [x*x for x in range(3)]?|[0, 1, 4]|[1, 4, 9]|[0, 1, 2]|[0, 2, 4]",
+        "What is *args used for?|Variable positional arguments|Keyword arguments only|Multiplication|Pointers",
+        "What is **kwargs collected as?|dict|list|tuple|set",
+        "Which method is the class constructor initializer?|__init__|__main__|__start__|__class__",
+        "What does self refer to?|The current object|The parent class|The module|A global variable",
+        "How do you inherit class A in class B?|class B(A):|class B extends A:|class B : A|class B inherits A:",
+        "Which is used to create a generator?|yield|return|generate|next",
+        "What does a decorator do?|Extends a function's behaviour|Deletes a function|Compiles code|Declares variables",
+        "Which module handles regular expressions?|re|regex|pattern|string",
+        "What does the with statement help with?|Automatic resource cleanup|Looping|Inheritance|Sorting",
+        "What does is compare?|Object identity|Value only|Type names|Length",
+        "Value of 0.1 + 0.2 == 0.3?|False|True|None|Error",
+        "Which makes an independent copy of nested lists?|copy.deepcopy()|list.copy()|a = b|slicing",
+        "Average time to look up a dict key?|O(1)|O(n)|O(log n)|O(n²)",
+        "What is the GIL?|A lock in CPython for threads|A graphics library|A package manager|A file type",
+        "Which tool installs packages?|pip|npm|apt-py|gem",
+        "Which library is mainly used for numerical arrays?|NumPy|Flask|Tkinter|Requests",
+        "Which library is used for DataFrames?|pandas|random|os|turtle",
+        "Which is Python's standard GUI library?|Tkinter|Django|NumPy|Scrapy",
+        "What does enumerate() give?|Index and value pairs|Only indexes|Sorted items|Unique items",
+        "What does zip() do?|Pairs items from iterables|Compresses files|Sorts lists|Joins strings",
+        "What does map() do?|Applies a function to each item|Filters items|Creates a dict|Plots data",
+        "Which raises an exception manually?|raise|throw|except|assert_error",
+        "What is method overriding?|A child redefines a parent method|Two files share a name|Deleting a method|Calling a method twice",
+        "Which names a private-style attribute with name mangling?|__value|value__|#value|private value",
+        "When is __name__ equal to '__main__'?|When the file is run directly|When it is imported|Always|Never",
+      ].map((x) => x.split("|"));
+      const $ = (id) => document.getElementById(id),
+        app = $("app"),
+        KEY = "pyExam",
+        LIMIT = 3600 * 1000;
+      function esc(t) {
+        return String(t).replace(
+          /[&<>"]/g,
+          (c) => "&#" + c.charCodeAt(0) + ";",
+        );
+      }
+      let S = null;
+      try {
+        S = JSON.parse(localStorage.getItem(KEY));
+      } catch (e) {}
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        } catch (e) {}
+      }
+      function mix(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = (Math.random() * (i + 1)) | 0;
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function anim() {
+        app.classList.remove("in");
+        void app.offsetWidth;
+        app.classList.add("in");
+      }
+      const answered = () => Object.keys(S.ans).length;
+      const score = () => Q.filter((q, i) => S.ans[i] === 1).length;
+      const fmt = (s) =>
+        [s / 3600, (s % 3600) / 60, s % 60]
+          .map((n) => String(Math.floor(n)).padStart(2, "0"))
+          .join(":");
+
+      const ART = `<svg class="float" viewBox="0 0 360 210" role="img" aria-label="A snake beside a Python code editor">
+<rect x="70" y="20" width="270" height="165" rx="14" fill="#04150f" stroke="#34d399" stroke-width="4"/>
+<circle cx="90" cy="40" r="6" fill="#ff6b6b"/><circle cx="110" cy="40" r="6" fill="#b9ff66"/><circle cx="130" cy="40" r="6" fill="#7fffd4"/>
+<g font-family="monospace" font-size="17" fill="#ecfff5"><text x="140" y="80" fill="#b9ff66">def learn():</text><text x="162" y="108">skill = "Python"</text><text x="162" y="136" fill="#7fffd4">return skill</text><text x="140" y="166" fill="#b9ff66">print(learn())</text></g>
+<path d="M20 185C100 215 130 165 75 150S20 115 75 100 100 62 65 62" fill="none" stroke="#4caf50" stroke-width="22" stroke-linecap="round"/>
+<circle cx="60" cy="60" r="21" fill="#66bb6a"/><circle cx="54" cy="53" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.5" fill="#000"/><path d="M40 67H22l-7-6m7 6-7 6" stroke="#ff6b6b" stroke-width="3" fill="none"/></svg>`;
+
+      function home() {
+        anim();
+        app.innerHTML = `${ART}<h1>Python MCQ Exam</h1><p>70 questions · 70 marks · 1 hour<br>An answer cannot be changed once selected. Results are emailed to the examiner.</p>
+  <p style="border:2px solid #ff6b6b;border-radius:12px;padding:12px;background:#3a1418"><b>⚠️ Warning:</b> Do not open a new tab, switch apps, minimise the browser or lock your screen during the exam. If you do, you will be <b>DISQUALIFIED</b>.</p>
+  <input id="name" maxlength="50" autocomplete="off" placeholder="Enter your full name" aria-label="Enter your full name">
+  <p id="err" role="alert" style="color:#ff9b9b"></p><button class="main" id="start">Start Exam</button>`;
+        $("start").onclick = () => {
+          const name = $("name").value.trim();
+          if (!name) {
+            $("err").textContent = "Please enter your full name.";
+            return;
+          }
+          S = {
+            name,
+            ans: {},
+            i: 0,
+            end: Date.now() + LIMIT,
+            done: false,
+            sent: false,
+            opts: Q.map(() => mix([1, 2, 3, 4])),
+          };
+          save();
+          exam();
+        };
+      }
+
+      function exam() {
+        const i = S.i,
+          q = Q[i],
+          n = answered();
+        app.innerHTML = `<div class="row"><b>👤 ${esc(S.name)}</b><span class="clock" id="clock"></span></div>
+  <div class="bar"><i style="width:${(n * 100) / Q.length}%"></i></div><div class="row"><span>Question ${i + 1} of ${Q.length}</span><span>Answered: ${n}</span></div>
+  <h2 style="font-size:1.25rem;text-align:left">${esc(q[0])}</h2><div id="opts"></div>
+  <div class="row" style="margin-top:16px"><button id="prev" ${i ? "" : "disabled"}>◀ Previous</button><button class="main" id="submit">Submit</button><button id="next" ${i < Q.length - 1 ? "" : "disabled"}>Next ▶</button></div><div id="grid"></div>`;
+        S.opts[i].forEach((k) => {
+          const b = document.createElement("button");
+          b.className = "opt" + (S.ans[i] === k ? " sel" : "");
+          b.textContent = q[k];
+          b.disabled = i in S.ans;
+          b.onclick = () => {
+            if (Date.now() >= S.end) return finish();
+            if (i in S.ans) return;
+            S.ans[i] = k;
+            save();
+            const r = b.getBoundingClientRect();
+            feed(i + 1, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+            exam();
+          };
+          $("opts").appendChild(b);
+        });
+        Q.forEach((x, j) => {
+          const b = document.createElement("button");
+          b.textContent = j + 1;
+          b.className = (j in S.ans ? "sel " : "") + (j === i ? "cur" : "");
+          b.onclick = () => go(j);
+          $("grid").appendChild(b);
+        });
+        $("prev").onclick = () => go(i - 1);
+        $("next").onclick = () => go(i + 1);
+        $("submit").onclick = ask;
+        tick();
+      }
+      function go(j) {
+        S.i = j;
+        save();
+        exam();
+        anim();
+      }
+
+      function ask() {
+        const left = Q.length - answered(),
+          m = document.createElement("div");
+        m.className = "modal";
+        m.id = "modal";
+        m.innerHTML = `<div role="dialog" aria-modal="true">${
+          left
+            ? `<h3>⚠️ ${left} question(s) left</h3><p>Answer all questions before submitting.</p><button class="main" id="no">Continue exam</button>`
+            : `<h3>🎯 All questions answered!</h3><p>Submit your exam now?</p><button id="no">Not yet</button><button class="main" id="yes">Yes, submit</button>`
+        }</div>`;
+        document.body.appendChild(m);
+        $("no").onclick = () => m.remove();
+        if (!left) $("yes").onclick = finish;
+      }
+
+      function finish() {
+        if (S.done) return;
+        S.done = true;
+        S.used = Math.round((LIMIT - Math.max(0, S.end - Date.now())) / 1000);
+        save();
+        if ($("modal")) $("modal").remove();
+        result();
+        send();
+      }
+
+      async function send() {
+        const data = {
+          _subject: `${S.dq ? "DISQUALIFIED - " : ""}Python Exam: ${S.name} - ${score()}/${Q.length}`,
+          _template: "table",
+          _captcha: "false",
+          Name: S.name,
+          Status: S.dq ? "DISQUALIFIED (left the exam tab)" : "Completed",
+          Score: `${score()}/${Q.length}`,
+          "Time taken": fmt(S.used),
+        };
+        Q.forEach((q, i) => {
+          data[`Q${i + 1}. ${q[0]}`] =
+            i in S.ans
+              ? `${q[S.ans[i]]} (${S.ans[i] === 1 ? "correct" : "wrong; answer: " + q[1]})`
+              : `Not answered (answer: ${q[1]})`;
+        });
+        const status = (t) => {
+          if ($("mail")) $("mail").textContent = t;
+        };
+        status("📨 Sending result to the examiner...");
+        $("retry").hidden = true;
+        try {
+          const r = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(data),
+          });
+          const j = await r.json();
+          if (String(j.success) !== "true") throw new Error(j.message);
+          S.sent = true;
+          save();
+          status("✅ Result accepted by the email service.");
+        } catch (e) {
+          status("❌ Email not sent. Check the internet and try again.");
+          if ($("retry")) $("retry").hidden = false;
+        }
+      }
+
+      function result() {
+        anim();
+        const s = score(),
+          pct = Math.round((s * 100) / Q.length),
+          n = answered();
+        const grade =
+          pct >= 90
+            ? "O - Outstanding 🏆"
+            : pct >= 75
+              ? "A - Excellent 🌟"
+              : pct >= 60
+                ? "B - Good 👍"
+                : pct >= 40
+                  ? "C - Pass 🙂"
+                  : "Needs improvement 💪";
+        app.innerHTML = `<h2>Score Card</h2><h1>${esc(S.name)}</h1><div class="score">${s}/${Q.length}</div><p><b>${pct}% · ${grade}</b></p>
+  <p>✅ Correct: ${s} · ❌ Wrong: ${n - s} · ⏭ Skipped: ${Q.length - n}<br>⏱ Time taken: ${fmt(S.used)}</p>
+  <p id="mail">${S.sent ? "✅ Result accepted by the email service." : ""}</p><button id="retry" ${S.sent ? "hidden" : ""}>Send email again</button> <button class="main" id="new">New student</button>
+  <details><summary>Review answers</summary><ol>${Q.map((q, i) => `<li>${esc(q[0])}<br>${S.ans[i] === 1 ? "✅" : "❌"} ${i in S.ans ? esc(q[S.ans[i]]) : "Not answered"}${S.ans[i] === 1 ? "" : " · Answer: <b>" + esc(q[1]) + "</b>"}</li>`).join("")}</ol></details>`;
+        if (S.dq)
+          app.innerHTML = `<h1 style="color:#ff6b6b">🚫 DISQUALIFIED</h1><h2>${esc(S.name)}</h2><p>You left the exam tab, so your exam has ended.</p>
+  <p id="mail">${S.sent ? "✅ Result accepted by the email service." : ""}</p><button id="retry" ${S.sent ? "hidden" : ""}>Send email again</button> <button class="main" id="new">New student</button>`;
+        $("retry").onclick = send;
+        $("new").onclick = () => {
+          S = null;
+          try {
+            localStorage.removeItem(KEY);
+          } catch (e) {}
+          home();
+        };
+      }
+
+      // Leaving the exam tab disqualifies the student (a reload is not counted)
+      let unloading = false;
+      window.addEventListener("pagehide", () => (unloading = true));
+      window.addEventListener("pageshow", () => (unloading = false));
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) return;
+        setTimeout(() => {
+          if (!unloading && S && !S.done) {
+            S.dq = true;
+            finish();
+          }
+        }, 100);
+      });
+
+      function tick() {
+        if (!S || S.done) return;
+        const left = Math.max(0, Math.ceil((S.end - Date.now()) / 1000));
+        if (!left) return finish();
+        if ($("clock")) {
+          $("clock").textContent = "⏱ " + fmt(left);
+          $("clock").className = "clock" + (left <= 300 ? " low" : "");
+        }
+      }
+      setInterval(tick, 1000);
+
+      // Deterrents only: a web page cannot fully block screenshots or reload
+      ["contextmenu", "copy", "cut", "dragstart"].forEach((n) =>
+        document.addEventListener(n, (e) => e.preventDefault()),
+      );
+      document.addEventListener("keydown", (e) => {
+        const k = e.key.toLowerCase(),
+          mod = e.ctrlKey || e.metaKey;
+        if (
+          ["f5", "f12", "printscreen"].includes(k) ||
+          (mod && ["r", "p", "s", "u", "c"].includes(k)) ||
+          (mod && e.shiftKey && ["i", "j"].includes(k))
+        )
+          e.preventDefault();
+      });
+      window.addEventListener("beforeunload", (e) => {
+        if (S && !S.done) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+      window.addEventListener("blur", () =>
+        document.body.classList.add("hide"),
+      );
+      ["focus", "pointerdown"].forEach((n) =>
+        window.addEventListener(n, () =>
+          document.body.classList.remove("hide"),
+        ),
+      );
+
+      // Snake that keeps slithering below the exam box
+      const cv = $("snake"),
+        g = cv.getContext && cv.getContext("2d");
+      const calm =
+        window.matchMedia &&
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function dot(x, y, r, c) {
+        g.fillStyle = c;
+        g.beginPath();
+        g.arc(x, y, r, 0, 7);
+        g.fill();
+      }
+      let head = { x: 0, y: 33, dir: 1 },
+        gulp = 0;
+      function crawl(t) {
+        const w = (cv.width = cv.clientWidth);
+        cv.height = 66;
+        const span = Math.max(1, w - 70);
+        const at = (time) => {
+          // glides left and right, always on screen
+          const d = (((time * 0.09) % (2 * span)) + 2 * span) % (2 * span);
+          const x = 35 + (d < span ? d : 2 * span - d);
+          return { x, y: 33 + Math.sin(x / 28) * 13, dir: d < span ? 1 : -1 };
+        };
+        head = at(calm ? span * 8 : t);
+        for (let i = 30; i > 0; i--) {
+          const c = at((calm ? span * 8 : t) - i * 65);
+          dot(c.x, c.y, 11 - i * 0.22, i % 6 < 3 ? "#4ade80" : "#facc15");
+        }
+        const big = Date.now() < gulp,
+          { x, y, dir } = head;
+        dot(x, y, big ? 19 : 14, "#22c55e");
+        dot(x + dir * 5, y - 7, 4, "#fff");
+        dot(x + dir * 6, y - 7, 2, "#000");
+        if (big) dot(x + dir * 9, y + 5, 8, "#7a1030");
+        else {
+          g.strokeStyle = "#ff5c7a";
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(x + dir * 13, y + 2);
+          g.lineTo(x + dir * 23, y + 2);
+          g.lineTo(x + dir * 29, y - 3);
+          g.moveTo(x + dir * 23, y + 2);
+          g.lineTo(x + dir * 29, y + 7);
+          g.stroke();
+        }
+        if (!calm) requestAnimationFrame(crawl);
+      }
+      // The answered question number flies into the snake's mouth
+      function feed(num, from) {
+        if (calm || !g) return;
+        const e = document.createElement("span");
+        e.textContent = num;
+        e.style.cssText =
+          "position:fixed;left:0;top:0;z-index:8;width:42px;height:42px;line-height:42px;border-radius:50%;text-align:center;font-weight:800;background:#b9ff66;color:#052016;pointer-events:none";
+        document.body.appendChild(e);
+        const t0 = performance.now();
+        (function fly(now) {
+          const k = Math.min(1, Math.max(0, (now - t0) / 900)),
+            box = cv.getBoundingClientRect();
+          const x = from.x + (box.left + head.x + head.dir * 10 - from.x) * k;
+          const y =
+            from.y +
+            (box.top + head.y - from.y) * k * k -
+            Math.sin(k * Math.PI) * 60;
+          e.style.transform = `translate(${x - 21}px,${y - 21}px) scale(${1 - k * 0.6})`;
+          if (k < 1) requestAnimationFrame(fly);
+          else {
+            e.remove();
+            gulp = Date.now() + 350;
+          }
+        })(t0);
+      }
+      if (g) requestAnimationFrame(crawl);
+
+      if (!S) home();
+      else if (S.done) result();
+      else if (Date.now() >= S.end) finish();
+      else exam();
+    </script>
+  </body>
+</html>
