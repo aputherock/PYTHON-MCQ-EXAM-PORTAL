@@ -233,6 +233,12 @@
         pointer-events: none;
         z-index: 4;
       }
+      h2,
+      li {
+        white-space: pre-wrap;
+        font-family: ui-monospace, Consolas, monospace;
+        overflow-wrap: anywhere;
+      }
       @media print {
         body {
           display: none;
@@ -324,9 +330,121 @@
         "Which names a private-style attribute with name mangling?|__value|value__|#value|private value",
         "When is __name__ equal to '__main__'?|When the file is run directly|When it is imported|Always|Never",
       ].map((x) => x.split("|"));
+      // Last 15 questions: predict the output
+      Q.splice(
+        55,
+        15,
+        ...[
+          [
+            "Predict the output:\n\nx, y = 7, 3\nprint(x // y, x % y)",
+            "2 1",
+            "2.33 1",
+            "1 2",
+            "3 1",
+          ],
+          [
+            "Predict the output:\n\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))",
+            "4",
+            "3",
+            "7",
+            "Error",
+          ],
+          [
+            "Predict the output:\n\nfor i in range(1, 6, 2):\n    print(i, end=' ')",
+            "1 3 5",
+            "1 2 3 4 5",
+            "2 4",
+            "1 3 5 7",
+          ],
+          [
+            "Predict the output:\n\ns = 'python'\nprint(s[1:4])",
+            "yth",
+            "pyt",
+            "ytho",
+            "tho",
+          ],
+          [
+            "Predict the output:\n\ndef f(x, y=3):\n    return x * y\nprint(f(2), f(2, 4))",
+            "6 8",
+            "5 6",
+            "6 6",
+            "Error",
+          ],
+          [
+            "Predict the output:\n\nn = 0\nwhile n < 3:\n    n += 1\nprint(n)",
+            "3",
+            "2",
+            "4",
+            "0",
+          ],
+          [
+            "Predict the output:\n\nprint([i*i for i in range(5) if i % 2 == 0])",
+            "[0, 4, 16]",
+            "[1, 9]",
+            "[0, 1, 4, 9, 16]",
+            "[0, 2, 4]",
+          ],
+          [
+            "Predict the output:\n\nd = {'a': 1}\nd['b'] = 2\nd['a'] = 3\nprint(len(d), d['a'])",
+            "2 3",
+            "3 3",
+            "2 1",
+            "3 1",
+          ],
+          [
+            "Predict the output:\n\nt = (1, 2, 3)\ntry:\n    t[0] = 9\nexcept TypeError:\n    print('Fail')\nelse:\n    print(t)",
+            "Fail",
+            "(9, 2, 3)",
+            "(1, 2, 3)",
+            "None",
+          ],
+          [
+            "Predict the output:\n\nx = 10\ndef f():\n    x = 20\nf()\nprint(x)",
+            "10",
+            "20",
+            "None",
+            "Error",
+          ],
+          [
+            "Predict the output:\n\ndef f(a, L=[]):\n    L.append(a)\n    return L\nf(1)\nprint(f(2))",
+            "[1, 2]",
+            "[2]",
+            "[1]",
+            "Error",
+          ],
+          [
+            "Predict the output:\n\nprint(2 ** 3 ** 2)",
+            "512",
+            "64",
+            "36",
+            "12",
+          ],
+          [
+            "Predict the output:\n\nprint(bool([]), bool('0'))",
+            "False True",
+            "False False",
+            "True True",
+            "True False",
+          ],
+          [
+            "Predict the output:\n\nclass A:\n    v = 1\na, b = A(), A()\na.v = 5\nprint(a.v, b.v)",
+            "5 1",
+            "5 5",
+            "1 1",
+            "Error",
+          ],
+          [
+            "Predict the output:\n\na = [3, 1, 2]\nprint(a.sort(), a)",
+            "None [1, 2, 3]",
+            "[1, 2, 3] [3, 1, 2]",
+            "None [3, 1, 2]",
+            "[1, 2, 3] [1, 2, 3]",
+          ],
+        ],
+      );
       const $ = (id) => document.getElementById(id),
         app = $("app"),
-        KEY = "pyExam",
+        KEY = "pyExam2",
         LIMIT = 3600 * 1000;
       function esc(t) {
         return String(t).replace(
@@ -371,7 +489,7 @@
 
       function home() {
         anim();
-        app.innerHTML = `${ART}<h1>Python MCQ Exam</h1><p>70 questions · 70 marks · 1 hour<br>An answer cannot be changed once selected. Results are emailed to the examiner.</p>
+        app.innerHTML = `${ART}<h1>Python MCQ Exam</h1><p>70 questions · 70 marks · 1 hour<br>55 theory + 15 predict the output<br>An answer cannot be changed once selected. Results are emailed to the examiner.</p>
   <p style="border:2px solid #ff6b6b;border-radius:12px;padding:12px;background:#3a1418"><b>⚠️ Warning:</b> Do not open a new tab, switch apps, minimise the browser or lock your screen during the exam. If you do, you will be <b>DISQUALIFIED</b>.</p>
   <input id="name" maxlength="50" autocomplete="off" placeholder="Enter your full name" aria-label="Enter your full name">
   <p id="err" role="alert" style="color:#ff9b9b"></p><button class="main" id="start">Start Exam</button>`;
@@ -474,7 +592,7 @@
           "Time taken": fmt(S.used),
         };
         Q.forEach((q, i) => {
-          data[`Q${i + 1}. ${q[0]}`] =
+          data[`Q${i + 1}. ${q[0].replace(/\n+/g, " / ")}`] =
             i in S.ans
               ? `${q[S.ans[i]]} (${S.ans[i] === 1 ? "correct" : "wrong; answer: " + q[1]})`
               : `Not answered (answer: ${q[1]})`;
